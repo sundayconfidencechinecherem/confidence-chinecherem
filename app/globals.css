@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+@theme {
+  /* ===== DARK THEME - YOUR EXACT DARK THEME WITH ORANGE HEADINGS ===== */
+  --color-navy-dark: #0a192f;
+  --color-light-navy-dark: #1a2b3c;
+  --color-lightest-navy-dark: #2a3c4e;
+  --color-slate-dark: #9aa9b7;
+  --color-light-slate-dark: #b8c6d4;
+  --color-lightest-slate-dark: #e2eaf0;
+  --color-white-dark: #f0f6fc;
+  --color-green-dark: #ff6d00;
+  --color-green-tint-dark: rgba(255, 109, 0, 0.08);
+  
+  /* ===== LIGHT THEME - Clean White with Blue-Gray ===== */
+  --color-navy-light: #ffffff;
+  --color-light-navy-light: #f0f4fa;
+  --color-lightest-navy-light: #e1e8f0;
+  --color-slate-light: #1e2a3a;
+  --color-light-slate-light: #0f1a2a;
+  --color-lightest-slate-light: #0a0f1a;
+  --color-white-light: #000000;
+  --color-green-light: #ff6d00;
+  --color-green-tint-light: rgba(255, 109, 0, 0.06);
+  
+  /* Fonts */
+  --font-sans: Calibre, Inter, San Francisco, SF Pro Text, system-ui, sans-serif;
+  --font-mono: SF Mono, Fira Code, Fira Mono, Roboto Mono, monospace;
+}
+
+/* DARK THEME (default) - ORANGE HEADINGS, ORANGE BUTTONS */
+:root {
+  --color-navy: var(--color-navy-dark);
+  --color-light-navy: var(--color-light-navy-dark);
+  --color-lightest-navy: var(--color-lightest-navy-dark);
+  --color-slate: var(--color-slate-dark);
+  --color-light-slate: var(--color-light-slate-dark);
+  --color-lightest-slate: var(--color-lightest-slate-dark);
+  --color-white: var(--color-white-dark);
+  --color-green: var(--color-green-dark);
+  --color-green-tint: var(--color-green-tint-dark);
+  color-scheme: dark;
+}
+
+/* LIGHT THEME - Clean, Orange only for interactive */
+[data-theme="light"] {
+  --color-navy: var(--color-navy-light);
+  --color-light-navy: var(--color-light-navy-light);
+  --color-lightest-navy: var(--color-lightest-navy-light);
+  --color-slate: var(--color-slate-light);
+  --color-light-slate: var(--color-light-slate-light);
+  --color-lightest-slate: var(--color-lightest-slate-light);
+  --color-white: var(--color-white-light);
+  --color-green: var(--color-green-light);
+  --color-green-tint: var(--color-green-tint-light);
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    background-color: var(--color-navy);
+    color: var(--color-slate);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.3s ease, color 0.2s ease;
+  }
+  
+  ::selection {
+    background-color: var(--color-green-tint);
+    color: var(--color-green);
+  }
+}
+
+@layer components {
+  .section-heading {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    font-family: var(--font-mono);
+    margin-bottom: 2rem;
+    transition: color 0.2s ease;
+  }
+  
+  .section-heading::before {
+    content: '01.';
+    font-size: 1.25rem;
+    font-family: var(--font-mono);
+    margin-right: 0.5rem;
+    transition: color 0.2s ease;
+  }
+  
+  .section-heading::after {
+    content: '';
+    display: block;
+    height: 1px;
+    width: 8rem;
+    margin-left: 1rem;
+    transition: background-color 0.2s ease;
+  }
+  
+  .nav-link {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    transition: color 0.3s;
+  }
+}
+
+/* ===== DARK THEME STYLES - ORANGE EVERYWHERE ===== */
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+[data-theme="dark"] .section-heading {
+  color: var(--color-green); /* ORANGE HEADINGS */
+}
+
+[data-theme="dark"] .section-heading::before {
+  color: var(--color-green); /* ORANGE numbers */
+}
+
+[data-theme="dark"] .section-heading::after {
+  background-color: #2a3c4e; /* Blue-gray border */
+}
+
+[data-theme="dark"] .nav-link {
+  color: #e2eaf0; /* Light blue-gray */
+}
+
+[data-theme="dark"] .nav-link:hover {
+  color: var(--color-green); /* ORANGE hover */
+}
+
+[data-theme="dark"] h1, 
+[data-theme="dark"] h2, 
+[data-theme="dark"] h3, 
+[data-theme="dark"] h4 {
+  color: var(--color-green); /* ALL HEADINGS ORANGE */
+}
+
+[data-theme="dark"] .text-green {
+  color: var(--color-green); /* ORANGE text */
+}
+
+[data-theme="dark"] .border-green {
+  border-color: var(--color-green); /* ORANGE borders */
+}
+
+[data-theme="dark"] .bg-green-tint {
+  background-color: var(--color-green-tint); /* ORANGE tint */
+}
+
+/* ===== LIGHT THEME STYLES - Clean, Orange only for interactive ===== */
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="light"] .section-heading {
+  color: #0a0f1a; /* Dark headings, NOT orange */
+}
+
+[data-theme="light"] .section-heading::before {
+  color: #0a0f1a; /* Dark numbers, NOT orange */
+}
+
+[data-theme="light"] .section-heading::after {
+  background-color: #e1e8f0; /* Soft blue-gray border */
+}
+
+[data-theme="light"] .nav-link {
+  color: #1e2a3a; /* Dark blue-gray */
+}
+
+[data-theme="light"] .nav-link:hover {
+  color: #ff6d00; /* ORANGE only on hover */
+}
+
+[data-theme="light"] h1, 
+[data-theme="light"] h2, 
+[data-theme="light"] h3, 
+[data-theme="light"] h4 {
+  color: #0a0f1a; /* Dark headings, NOT orange */
+}
+
+/* LIGHT THEME - Orange ONLY for interactive elements */
+[data-theme="light"] .text-green {
+  color: #ff6d00; /* ORANGE for buttons, links */
+}
+
+[data-theme="light"] .border-green {
+  border-color: #ff6d00; /* ORANGE borders for buttons */
+}
+
+[data-theme="light"] .bg-green-tint {
+  background-color: rgba(255, 109, 0, 0.06); /* ORANGE tint on hover */
+}
+
+[data-theme="light"] button.border-green,
+[data-theme="light"] a.border-green {
+  color: #ff6d00; /* ORANGE button text */
+  border-color: #ff6d00; /* ORANGE button border */
+}
+
+[data-theme="light"] button.border-green:hover,
+[data-theme="light"] a.border-green:hover {
+  background-color: rgba(255, 109, 0, 0.06); /* ORANGE tint on hover */
+}
+
+/* Card backgrounds in light theme */
+[data-theme="light"] .bg-light-navy {
+  background-color: #f0f4fa;
+  border: 1px solid #e1e8f0;
+}
+
+[data-theme="light"] .text-slate {
+  color: #1e2a3a;
+}
+
+[data-theme="light"] .text-light-slate {
+  color: #0f1a2a;
+}
+
+[data-theme="light"] .text-lightest-slate {
+  color: #0a0f1a;
+}
+
